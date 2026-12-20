@@ -1,0 +1,14 @@
+[project]
+name = "asah-ai"
+version = "0.1.0"
+description = "Layanan prediksi penjualan dan rekomendasi restock BejoStock"
+requires-python = ">=3.12,<3.14"
+dependencies = ["fastapi>=0.115", "numpy>=2", "pandas>=2.2", "scipy>=1.14", "uvicorn>=0.32"]
+
+[dependency-groups]
+dev = ["httpx>=0.27", "pytest>=8", { include-group = "riset" }]
+# hanya untuk backtest, tidak ikut ke image. statsmodels dan prophet untuk metode pembanding DS.
+riset = ["lightgbm>=4.5", "scikit-learn>=1.5", "statsmodels>=0.14", "prophet>=1.1"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

@@ -1,0 +1,58 @@
+
+### Rata-rata penjualan per minggu tiap bulan (semua ban)
+
+          total  jumlah_minggu  rata_per_minggu
+minggu                                         
+2025-12  4174.0              3          1391.33
+2026-01  5663.0              4          1415.75
+2026-02  5671.0              4          1417.75
+2026-03  7001.0              5          1400.20
+2026-04  4517.0              4          1129.25
+2026-05  4532.0              4          1133.00
+2026-06  5649.0              5          1129.80
+2026-07  4523.0              4          1130.75
+2026-08  5585.0              5          1117.00
+2026-09  4501.0              4          1125.25
+2026-10  4426.0              4          1106.50
+2026-11  7058.0              5          1411.60
+2026-12  1507.0              1          1507.00
+
+Rasio musim hujan/kemarau: 1.256
+Koefisien variasi total mingguan di dalam musim: hujan 0.037, kemarau 0.026
+Rasio ragam/rata-rata setelah musim dikeluarkan (Poisson murni = 1): 0.975
+Autokorelasi lag-1 sisa per deret (rata-rata, deret laku > 20): -0.023
+
+### Protokol Wildan: latih s.d. minggu ke-39, ramal 1 minggu ke depan (lag dari data aktual)
+
+                                               wape  wape_total   bias   mape
+MA-4 bergulir (baseline Wildan)               49.87        8.59  -5.39  55.44
+Wildan LightGBM P50                           46.38       20.00 -19.20  55.05
+Wildan LightGBM objektif Poisson (rata-rata)  49.27       14.08  -7.14  50.54
+Poisson musiman (kita)                        45.37       12.31  -0.21  50.11
+Poisson musiman, ditebak median               41.92       18.01 -10.92  54.19
+Cakupan P10-P90 Wildan (1 langkah): 87.4%
+Porsi prediksi P50 = 0: 42.3%  (aktual nol: 46.7%)
+waktu: 6 detik
+titik 24 selesai (3 detik)
+titik 28 selesai (7 detik)
+titik 32 selesai (12 detik)
+titik 36 selesai (16 detik)
+titik 40 selesai (21 detik)
+
+### Protokol kita: 5 titik x 12 minggu, rekursif (positif = lebih buruk dari Poisson)
+
+                                            wape  wape_total   bias   mape  ci_bawah_vs_poisson  ci_atas_vs_poisson
+Poisson musiman, ditebak median            43.90       22.25 -10.68  55.68                -4.86               -2.96
+Poisson musiman (kita)                     47.68       15.91   0.56  51.49                 0.00                0.00
+Wildan LightGBM P50 rekursif               50.02       33.38 -27.24  57.40                 0.84                3.53
+Wildan P50, fallback ring utk deret nol    50.48       33.82 -26.72  57.39                 1.43                3.96
+Rata-rata 4 minggu (baseline)              51.76       27.37  -2.66  56.70                 3.61                4.64
+Wildan LightGBM objektif Poisson rekursif  52.16       24.12  -4.62  52.06                 3.99                5.08
+
+Cakupan rentang 80% (12 minggu): {'Wildan P10-P90 rekursif': 96.9, 'Poisson q10-q90': 92.9}
+Porsi prediksi P50 rekursif = 0: 51.2 %
+Rasio ramalan/aktual Wildan per minggu ke-1..12: [0.821, 0.834, 0.804, 0.782, 0.753, 0.768, 0.71, 0.695, 0.666, 0.693, 0.63, 0.627]
+Rasio ramalan/aktual Poisson per minggu ke-1..12: [0.983, 1.023, 1.013, 1.004, 0.991, 1.03, 1.009, 1.007, 0.983, 1.038, 0.996, 1.003]
+
+Batas kira-kira (laju x musim dari seluruh 52 minggu, termasuk minggu uji = curang): WAPE 46.65, total 12.08, bias 0.20
+SELESAI

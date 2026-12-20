@@ -1,0 +1,47 @@
+{
+  "minggu_mulai": "2026-12-14",
+  "horizon_minggu": 12,
+  "produk": [
+    {
+      "kode": "BAN-CONTOH-1",
+      "kategori": "Ban",
+      "merek": "Contoh",
+      "ukuran": "80/90-14"
+    }
+  ],
+  "riwayat": [
+    {
+      "produk_kode": "BAN-CONTOH-1",
+      "cabang_kode": "BTU",
+      "minggu": "2026-11-16",
+      "terjual": 3
+    },
+    {
+      "produk_kode": "BAN-CONTOH-1",
+      "cabang_kode": "BTU",
+      "minggu": "2026-11-23",
+      "terjual": 1
+    },
+    {
+      "produk_kode": "BAN-CONTOH-1",
+      "cabang_kode": "BTU",
+      "minggu": "2026-11-30",
+      "terjual": 4
+    },
+    {
+      "produk_kode": "BAN-CONTOH-1",
+      "cabang_kode": "BTU",
+      "minggu": "2026-12-07",
+      "terjual": 2
+    }
+  ],
+  "stok": [
+    {
+      "produk_kode": "BAN-CONTOH-1",
+      "cabang_kode": "BTU",
+      "jumlah": 2,
+      "batas_minimum": 1,
+      "lead_time_hari": 5
+    }
+  ]
+}

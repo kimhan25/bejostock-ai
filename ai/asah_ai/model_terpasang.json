@@ -1,0 +1,12 @@
+{
+  "versi_model": "poisson-20261218",
+  "dilatih_pada": "2026-12-18T15:53:16Z",
+  "horizon_minggu": 12,
+  "interval": 0.8,
+  "metrik": {
+    "wape": 47.68,
+    "mape": 51.49,
+    "wape_baseline": 51.76
+  },
+  "catatan": "Poisson musiman. Metrik dari backtest pada data penjualan Bejo Ban (666 pasangan produk-cabang, 52 minggu, 5 titik x 12 minggu). Galat total 12 minggu 15.9%. Model dihitung ulang dari riwayat terbaru di setiap prediksi."
+}
