@@ -7,7 +7,9 @@ beserta perbandingannya dengan model dari tim Data Science capstone A26-CS233.
 |---|---|
 | [`ai/`](ai/) | Layanan FastAPI dan model Poisson musiman, backtest semua kandidat, tes. Penjelasan lengkap di [`ai/README.md`](ai/README.md). |
 | [`ai/laporan/`](ai/laporan/) | Hasil backtest terakhir: 10 kandidat, 5 titik waktu × 12 minggu. |
-| [`perbandingan/notebook-wildan/`](perbandingan/notebook-wildan/) | Perbandingan dengan LightGBM pooled di `notebook-wildan`: skrip, hasil, dan ringkasan. |
+| [`perbandingan/`](perbandingan/) | Ringkasan perbandingan dengan semua model tim DS. |
+| [`perbandingan/notebook-wildan/`](perbandingan/notebook-wildan/) | LightGBM pooled kuantil (Wildan): skrip, hasil, catatan data. |
+| [`perbandingan/notebook-dayat/`](perbandingan/notebook-dayat/) | Hibrida Croston/SBA + Prophet + LightGBM dan hybrid-v2 (Dayat): skrip dan hasil. |
 
 ## Data
 

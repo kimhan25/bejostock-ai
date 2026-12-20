@@ -1,0 +1,35 @@
+Status Library -> LightGBM: True | Prophet: True
+Berhasil memproses dataset baru!
+Total Transaksi Mingguan : 34,632
+Kombinasi Cabang x SKU   : 666
+Rentang Waktu            : 52 minggu (2025-12-15 s.d. 2026-12-07)
+Total Baris Panel        : 34,632
+  cabang_kode produk_kode nama_produk  ...  harga_median     minggu  qty
+0         BTU     BAN-001     BAN-001  ...           0.0 2025-12-15    0
+1         BTU     BAN-001     BAN-001  ...           0.0 2025-12-22    0
+
+[2 rows x 12 columns]
+Distribusi Segmen SBC:
+sbc_segment
+Intermittent    450
+Smooth          215
+Erratic           1
+Name: count, dtype: int64
+wape_baseline = 0.4718
+                                  Model    WAPE  Total_Prediksi  Total_Aktual
+0    Baseline (Moving Average 4-Minggu)  0.4718          2811.2          2970
+1      1. SBA (Syntetos-Boylan Approx.)  0.4731          2235.9          2970
+2      2. Global Pooled GBDT / LightGBM  0.4894          2931.9          2970
+3  3. Hybrid Routing + Blending (Final)  0.4634          2700.2          2970
+
+### Protokol hybrid-v2: 2 minggu terakhir, ramal 1 minggu ke depan
+
+                                     wape  wape_total   bias   mape
+MA-4 bergulir (baseline notebook)   47.18       31.44  -5.35  56.19
+SBA alfa 0,15 (notebook)            47.31       37.75 -24.72  52.45
+LightGBM global (notebook)          48.94       33.27  -1.28  53.11
+Hibrida blending (notebook, final)  46.34       33.55  -9.08  50.55
+Poisson musiman (kita)              42.59       29.76  -5.28  49.04
+
+Jendela 2 minggu lain (minggu 28 s.d. 51): WAPE Poisson 42.2 sampai 50.4, MA-4 47.2 sampai 54.0; Poisson lebih baik dari MA-4 di 100% jendela
+SELESAI

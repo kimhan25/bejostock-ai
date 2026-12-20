@@ -1,0 +1,301 @@
+=== KONFIGURASI ASLI DAYAT (2 titik) ===
+Riwayat   : 2025-12-15 sampai 2026-12-07 (52 minggu)
+Prediksi  : 2026-12-14 sampai 2027-03-01 (12 minggu)
+Deret     : 666 (produk x cabang) | produk: 333 | cabang: ['BTU', 'KRG']
+Minggu kontinu 7 hari: True
+Duplikat  : 0 | nilai kosong: 0 | negatif: 0
+Kode di riwayat yang tidak ada di master: set()
+Proporsi minggu tanpa penjualan: 47.6%
+Ukuran yang berhasil diparsing menjadi ring: 327 dari 333 produk
+Matriks deret x minggu: (666, 52)
+segmen
+intermittent     455
+smooth           208
+tanpa_riwayat      3
+
+               n_deret  adi_rata2  total_terjual
+segmen                                          
+intermittent       455       5.34        11279.0
+smooth             208       1.08        53528.0
+tanpa_riwayat        3        NaN            0.0
+Titik asal backtest (jumlah minggu latih): [28, 40] -> uji: ['2026-06-29..2026-09-14', '2026-09-21..2026-12-07']
+    init  alpha   WAPE   bias
+0  first   0.05  1.161  0.209
+1  first   0.10  1.097  0.060
+2  first   0.20  1.069 -0.060
+3  first   0.30  1.063 -0.120
+4  first   0.50  1.063 -0.196
+5   mean   0.05  1.051 -0.009
+6   mean   0.10  1.047 -0.041
+7   mean   0.20  1.047 -0.097
+8   mean   0.30  1.049 -0.140
+9   mean   0.50  1.056 -0.206
+Dipilih: alpha=0.1, init=mean
+         WAPE   bias
+linear  0.424  0.054
+flat    0.342  0.055
+ma4     0.372 -0.031
+Dipilih growth Prophet: flat
+Titik asal 28 minggu latih: smooth=213, intermittent=444, tanpa_riwayat=9 | baris latih LightGBM=79,720 | Prophet 213 deret
+Titik asal 40 minggu latih: smooth=205, intermittent=458, tanpa_riwayat=3 | baris latih LightGBM=130,070 | Prophet 205 deret
+Backtest selesai dalam 108 detik | baris evaluasi: 15,984
+Model terpilih per segmen: {'smooth': 'prophet', 'intermittent': 'croston_sba', 'tanpa_riwayat': 'lgbm'}
+=== Semua deret ===
+             n_baris   WAPE   bias
+nol          15984.0  1.000 -1.000
+ma4          15984.0  0.513 -0.055
+croston_sba  15984.0  0.488 -0.057
+lgbm         15984.0  0.490 -0.097
+prophet       5016.0  0.364  0.051
+hibrida      15984.0  0.487  0.034
+
+-- intermittent  (n=10,824 baris, total aktual=5,145)
+             n_baris   WAPE   bias
+nol          10824.0  1.000 -1.000
+ma4          10824.0  1.087 -0.067
+croston_sba  10824.0  1.047 -0.041
+lgbm         10824.0  1.036 -0.103
+prophet          0.0    NaN    NaN
+hibrida      10824.0  1.047 -0.041
+
+-- smooth  (n=5,016 baris, total aktual=23,562)
+             n_baris   WAPE   bias
+nol           5016.0  1.000 -1.000
+ma4           5016.0  0.388 -0.051
+croston_sba   5016.0  0.365 -0.060
+lgbm          5016.0  0.370 -0.096
+prophet       5016.0  0.364  0.051
+hibrida       5016.0  0.364  0.051
+
+-- tanpa_riwayat  (n=144 baris, total aktual=11)
+             n_baris   WAPE   bias
+nol            144.0  1.000 -1.000
+ma4            144.0  1.000 -1.000
+croston_sba    144.0  1.000 -1.000
+lgbm           144.0  1.455 -0.436
+prophet          0.0    NaN    NaN
+hibrida        144.0  1.455 -0.436
+
+=== Pembanding yang adil untuk Prophet: baris yang sama (segmen smooth) ===
+              WAPE   bias
+ma4          0.388 -0.051
+croston_sba  0.365 -0.060
+lgbm         0.370 -0.096
+prophet      0.364  0.051
+WAPE per horizon:
+                ma4  croston_sba   lgbm  hibrida
+horizon_grup                                    
+minggu 1-4    0.523        0.486  0.488    0.508
+minggu 5-8    0.515        0.490  0.493    0.495
+minggu 9-12   0.502        0.486  0.489    0.461
+WAPE total 12 minggu per deret (Prophet termasuk dalam kolom hibrida untuk segmen smooth):
+             semua  intermittent  smooth  tanpa_riwayat
+nol          1.000         1.000   1.000          1.000
+ma4          0.269         0.581   0.201          1.000
+croston_sba  0.191         0.352   0.156          1.000
+lgbm         0.208         0.379   0.171          0.834
+hibrida      0.176         0.352   0.137          0.834
+WAPE pada total mingguan seluruh deret:
+              WAPE
+ma4          0.078
+croston_sba  0.091
+lgbm         0.100
+hibrida      0.067
+WAPE per cabang:
+          ma4  croston_sba   lgbm  hibrida
+cabang                                    
+BTU     0.454        0.431  0.437    0.430
+KRG     0.649        0.617  0.613    0.619
+                           n  coverage  lebar_rata2
+lgbm (semua)         15984.0     0.804         2.43
+lgbm (intermittent)  10824.0     0.832         1.27
+lgbm (smooth)         5016.0     0.739         4.99
+prophet (smooth)      5016.0     0.741         4.86
+
+Notebook Dayat selesai dijalankan dalam 141 detik. Titik asal: [28, 40]
+
+### Metrik backtest layanan, titik [28, 40] x 12 minggu (ci = rentang 95% selisih WAPE vs Poisson; positif = lebih buruk)
+
+                                           wape  wape_total  bias   mape  wape_total_toko  ci_bawah  ci_atas
+Poisson musiman (kita)                    47.10       15.39  0.27  51.31             2.56      0.00     0.00
+Hibrida Prophet + Croston (Dayat, final)  48.79       17.67  3.38  53.46             6.45      1.39     2.02
+Croston/SBA (Dayat)                       48.82       19.08 -5.16  50.81             8.80      1.23     2.23
+LightGBM global Tweedie (Dayat)           49.07       20.81 -9.37  50.96             9.66      1.20     2.80
+Rata-rata 4 minggu (baseline)             51.41       26.96 -5.10  55.92             7.50      3.71     5.01
+
+### WAPE mingguan per segmen Dayat (segmen dihitung dari data sebelum titik)
+
+                                                  smooth  intermittent  tanpa_riwayat
+Rata-rata 4 minggu (baseline)                      38.78        108.66         100.00
+Rata-rata 4 minggu (baseline) | total              20.07         58.10         100.00
+Croston/SBA (Dayat)                                36.53        104.69         100.00
+Croston/SBA (Dayat) | total                        15.59         35.23         100.00
+LightGBM global Tweedie (Dayat)                    37.05        103.61         145.52
+LightGBM global Tweedie (Dayat) | total            17.09         37.88          83.44
+Hibrida Prophet + Croston (Dayat, final)           36.45        104.69         145.52
+Hibrida Prophet + Croston (Dayat, final) | total   13.72         35.23          83.44
+Poisson musiman (kita)                             34.45        104.27         107.00
+Poisson musiman (kita) | total                     11.21         33.86          99.60
+
+### Rasio ramalan/aktual per minggu ke-1..12 (rata-rata titik)
+
+Rata-rata 4 minggu (baseline)                 [0.995, 1.024, 1.011, 1.004, 0.996, 1.045, 0.915, 0.914, 0.879, 0.932, 0.888, 0.878]
+Croston/SBA (Dayat)                           [0.994, 1.022, 1.009, 1.001, 0.994, 1.042, 0.916, 0.914, 0.879, 0.932, 0.889, 0.879]
+LightGBM global Tweedie (Dayat)               [0.958, 0.996, 0.982, 0.962, 0.951, 1.004, 0.878, 0.865, 0.825, 0.873, 0.839, 0.834]
+Hibrida Prophet + Croston (Dayat, final)      [1.004, 1.033, 1.122, 1.121, 1.107, 1.163, 1.006, 1.006, 0.967, 1.027, 0.976, 0.963]
+Poisson musiman (kita)                        [0.994, 1.023, 1.01, 1.003, 0.995, 1.043, 1.013, 1.013, 0.973, 1.035, 0.982, 0.969]
+
+Cakupan rentang 80%: hibrida Dayat 80.4%, Poisson q10-q90 tanpa kalibrasi 92.8%
+SELESAI
+=== 5 TITIK SEPERTI BACKTEST LAYANAN ===
+Riwayat   : 2025-12-15 sampai 2026-12-07 (52 minggu)
+Prediksi  : 2026-12-14 sampai 2027-03-01 (12 minggu)
+Deret     : 666 (produk x cabang) | produk: 333 | cabang: ['BTU', 'KRG']
+Minggu kontinu 7 hari: True
+Duplikat  : 0 | nilai kosong: 0 | negatif: 0
+Kode di riwayat yang tidak ada di master: set()
+Proporsi minggu tanpa penjualan: 47.6%
+Ukuran yang berhasil diparsing menjadi ring: 327 dari 333 produk
+Matriks deret x minggu: (666, 52)
+segmen
+intermittent     455
+smooth           208
+tanpa_riwayat      3
+
+               n_deret  adi_rata2  total_terjual
+segmen                                          
+intermittent       455       5.34        11279.0
+smooth             208       1.08        53528.0
+tanpa_riwayat        3        NaN            0.0
+Titik asal backtest (jumlah minggu latih): [24, 28, 32, 36, 40] -> uji: ['2026-06-01..2026-08-17', '2026-06-29..2026-09-14', '2026-07-27..2026-10-12', '2026-08-24..2026-11-09', '2026-09-21..2026-12-07']
+    init  alpha   WAPE   bias
+0  first   0.05  1.196  0.267
+1  first   0.10  1.125  0.114
+2  first   0.20  1.092 -0.012
+3  first   0.30  1.084 -0.074
+4  first   0.50  1.082 -0.154
+5   mean   0.05  1.073  0.032
+6   mean   0.10  1.069  0.001
+7   mean   0.20  1.067 -0.054
+8   mean   0.30  1.068 -0.098
+9   mean   0.50  1.073 -0.167
+Dipilih: alpha=0.2, init=mean
+         WAPE   bias
+linear  0.445  0.028
+flat    0.383  0.055
+ma4     0.400 -0.027
+Dipilih growth Prophet: flat
+Titik asal 24 minggu latih: smooth=211, intermittent=443, tanpa_riwayat=12 | baris latih LightGBM=62,937 | Prophet 211 deret
+Titik asal 28 minggu latih: smooth=213, intermittent=444, tanpa_riwayat=9 | baris latih LightGBM=79,720 | Prophet 213 deret
+Titik asal 32 minggu latih: smooth=210, intermittent=449, tanpa_riwayat=7 | baris latih LightGBM=96,503 | Prophet 210 deret
+Titik asal 36 minggu latih: smooth=208, intermittent=453, tanpa_riwayat=5 | baris latih LightGBM=113,287 | Prophet 208 deret
+Titik asal 40 minggu latih: smooth=205, intermittent=458, tanpa_riwayat=3 | baris latih LightGBM=130,070 | Prophet 205 deret
+Backtest selesai dalam 195 detik | baris evaluasi: 39,960
+Model terpilih per segmen: {'smooth': 'prophet', 'intermittent': 'croston_sba', 'tanpa_riwayat': 'lgbm'}
+=== Semua deret ===
+             n_baris   WAPE   bias
+nol          39960.0  1.000 -1.000
+ma4          39960.0  0.517 -0.029
+croston_sba  39960.0  0.497 -0.098
+lgbm         39960.0  0.491 -0.066
+prophet      12564.0  0.371  0.056
+hibrida      39960.0  0.496  0.036
+
+-- intermittent  (n=26,964 baris, total aktual=12,435)
+             n_baris   WAPE   bias
+nol          26964.0  1.000 -1.000
+ma4          26964.0  1.115 -0.038
+croston_sba  26964.0  1.067 -0.054
+lgbm         26964.0  1.054 -0.099
+prophet          0.0    NaN    NaN
+hibrida      26964.0  1.067 -0.054
+
+-- smooth  (n=12,564 baris, total aktual=57,170)
+             n_baris   WAPE   bias
+nol          12564.0  1.000 -1.000
+ma4          12564.0  0.387 -0.026
+croston_sba  12564.0  0.373 -0.107
+lgbm         12564.0  0.367 -0.059
+prophet      12564.0  0.371  0.056
+hibrida      12564.0  0.371  0.056
+
+-- tanpa_riwayat  (n=432 baris, total aktual=32)
+             n_baris   WAPE   bias
+nol            432.0  1.000 -1.000
+ma4            432.0  1.000 -1.000
+croston_sba    432.0  1.000 -1.000
+lgbm           432.0  1.481 -0.408
+prophet          0.0    NaN    NaN
+hibrida        432.0  1.481 -0.408
+
+=== Pembanding yang adil untuk Prophet: baris yang sama (segmen smooth) ===
+              WAPE   bias
+ma4          0.387 -0.026
+croston_sba  0.373 -0.107
+lgbm         0.367 -0.059
+prophet      0.371  0.056
+WAPE per horizon:
+                ma4  croston_sba   lgbm  hibrida
+horizon_grup                                    
+minggu 1-4    0.522        0.496  0.489    0.500
+minggu 5-8    0.518        0.496  0.490    0.501
+minggu 9-12   0.512        0.500  0.492    0.487
+WAPE total 12 minggu per deret (Prophet termasuk dalam kolom hibrida untuk segmen smooth):
+             semua  intermittent  smooth  tanpa_riwayat
+nol          1.000         1.000   1.000          1.000
+ma4          0.273         0.616   0.199          1.000
+croston_sba  0.213         0.379   0.176          1.000
+lgbm         0.202         0.394   0.160          0.811
+hibrida      0.185         0.379   0.143          0.811
+WAPE pada total mingguan seluruh deret:
+              WAPE
+ma4          0.053
+croston_sba  0.098
+lgbm         0.072
+hibrida      0.060
+WAPE per cabang:
+          ma4  croston_sba   lgbm  hibrida
+cabang                                    
+BTU     0.456        0.439  0.434    0.437
+KRG     0.657        0.632  0.620    0.632
+                           n  coverage  lebar_rata2
+lgbm (semua)         39960.0     0.817         2.44
+lgbm (intermittent)  26964.0     0.845         1.28
+lgbm (smooth)        12564.0     0.751         5.01
+prophet (smooth)     12564.0     0.750         4.87
+
+Notebook Dayat selesai dijalankan dalam 287 detik. Titik asal: [24, 28, 32, 36, 40]
+
+### Metrik backtest layanan, titik [24, 28, 32, 36, 40] x 12 minggu (ci = rentang 95% selisih WAPE vs Poisson; positif = lebih buruk)
+
+                                           wape  wape_total  bias   mape  wape_total_toko  ci_bawah  ci_atas
+Poisson musiman (kita)                    47.68       15.91  0.56  51.49             2.24      0.00     0.00
+LightGBM global Tweedie (Dayat)           49.08       20.18 -6.42  51.84             6.96      0.82     2.02
+Hibrida Prophet + Croston (Dayat, final)  49.61       18.55  3.63  54.43             5.87      1.60     2.26
+Croston/SBA (Dayat)                       49.72       21.18 -9.50  50.58             9.50      1.58     2.62
+Rata-rata 4 minggu (baseline)             51.76       27.37 -2.66  56.70             5.05      3.61     4.64
+
+### WAPE mingguan per segmen Dayat (segmen dihitung dari data sebelum titik)
+
+                                                  smooth  intermittent  tanpa_riwayat
+Rata-rata 4 minggu (baseline)                      38.69        111.48         100.00
+Rata-rata 4 minggu (baseline) | total              19.85         61.58         100.00
+Croston/SBA (Dayat)                                37.30        106.73         100.00
+Croston/SBA (Dayat) | total                        17.62         37.92         100.00
+LightGBM global Tweedie (Dayat)                    36.74        105.44         148.11
+LightGBM global Tweedie (Dayat) | total            15.98         39.44          81.10
+Hibrida Prophet + Croston (Dayat, final)           37.07        106.73         148.11
+Hibrida Prophet + Croston (Dayat, final) | total   14.26         37.92          81.10
+Poisson musiman (kita)                             34.92        105.82         107.48
+Poisson musiman (kita) | total                     11.57         35.32          99.29
+
+### Rasio ramalan/aktual per minggu ke-1..12 (rata-rata titik)
+
+Rata-rata 4 minggu (baseline)                 [0.981, 1.02, 1.01, 1.002, 0.989, 1.027, 0.967, 0.964, 0.942, 0.994, 0.916, 0.924]
+Croston/SBA (Dayat)                           [0.912, 0.948, 0.939, 0.931, 0.919, 0.954, 0.9, 0.897, 0.876, 0.924, 0.852, 0.86]
+LightGBM global Tweedie (Dayat)               [0.95, 0.995, 0.977, 0.962, 0.949, 0.993, 0.934, 0.921, 0.893, 0.942, 0.884, 0.887]
+Hibrida Prophet + Croston (Dayat, final)      [0.986, 1.025, 1.056, 1.05, 1.035, 1.076, 1.047, 1.047, 1.021, 1.079, 1.026, 1.037]
+Poisson musiman (kita)                        [0.983, 1.023, 1.013, 1.004, 0.991, 1.03, 1.009, 1.007, 0.983, 1.038, 0.996, 1.003]
+
+Cakupan rentang 80%: hibrida Dayat 81.6%, Poisson q10-q90 tanpa kalibrasi 92.9%
+SELESAI
